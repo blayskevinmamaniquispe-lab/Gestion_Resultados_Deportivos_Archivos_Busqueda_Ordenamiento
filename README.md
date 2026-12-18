@@ -6,10 +6,10 @@
 **Docente:** Prof. Fred Torres Cruz  
 **Aplicación asignada:** Gestión de resultados deportivos
 
-| Video | Tema | Código C++ | Presentación (Beamer) | Video en YouTube |
+| Video | Tema | Código C++ | Presentación LaTeX (Beamer) | Video en YouTube |
 |---|---|---|---|---|
-| 1 | Archivos | [`resultados_archivos.cpp`](Exposicion_Curso_Archivos_Busqueda_256142/tema1-archivos/resultados_archivos.cpp) | [`.tex`](Exposicion_Curso_Archivos_Busqueda_256142/tema1-archivos/presentacion/tema1_archivos.tex) · [`.pdf`](Exposicion_Curso_Archivos_Busqueda_256142/tema1-archivos/presentacion/tema1_archivos.pdf) | [enlace del video 1] |
-| 2 | Búsqueda y ordenamiento | [`resultados_busqueda_orden.cpp`](Exposicion_Curso_Archivos_Busqueda_256142/tema2-busqueda-ordenamiento/resultados_busqueda_orden.cpp) | [`.tex`](Exposicion_Curso_Archivos_Busqueda_256142/tema2-busqueda-ordenamiento/presentacion/tema2_busqueda_ordenamiento.tex) · [`.pdf`](Exposicion_Curso_Archivos_Busqueda_256142/tema2-busqueda-ordenamiento/presentacion/tema2_busqueda_ordenamiento.pdf) | [enlace del video 2] |
+| 1 | Archivos | [`resultados_archivos.cpp`](Exposicion_Curso_Archivos_Busqueda_256142/tema1-archivos/resultados_archivos.cpp) | [`blays_video1.tex`](Exposicion_Curso_Archivos_Busqueda_256142/tema1-archivos/presentacion/blays_video1.tex) · [`blays_video1.pdf`](Exposicion_Curso_Archivos_Busqueda_256142/tema1-archivos/presentacion/blays_video1.pdf) | [enlace del video 1] |
+| 2 | Búsqueda y ordenamiento | [`resultados_busqueda_orden.cpp`](Exposicion_Curso_Archivos_Busqueda_256142/tema2-busqueda-ordenamiento/resultados_busqueda_orden.cpp) | [`blays_video2.tex`](Exposicion_Curso_Archivos_Busqueda_256142/tema2-busqueda-ordenamiento/presentacion/blays_video2.tex) · [`blays_video2.pdf`](Exposicion_Curso_Archivos_Busqueda_256142/tema2-busqueda-ordenamiento/presentacion/blays_video2.pdf) | [enlace del video 2] |
 
 ## Desarrollo secuencial sobre la misma aplicación
 
@@ -35,11 +35,9 @@ g++ -std=c++17 resultados_busqueda_orden.cpp -o busqueda
 
 ## Compilar las presentaciones
 
-Con TeX Live, MiKTeX u Overleaf (pdfLaTeX), compilando dos veces:
+Con TeX Live, MiKTeX u Overleaf (pdfLaTeX), compilando dos veces. Cada `.tex` usa la carpeta `img/` (capturas de la ejecución) y los logos que están en su misma carpeta `presentacion/`.
 
 ```bash
-pdflatex tema1_archivos.tex
-pdflatex tema1_archivos.tex
+pdflatex blays_video1.tex
+pdflatex blays_video1.tex
 ```
-
-Todo el trabajo está en la carpeta [`Exposicion_Curso_Archivos_Busqueda_256142`](Exposicion_Curso_Archivos_Busqueda_256142). Los logos de la portada (`logo_unap.png` y `logo_epiei.png`) están junto a cada `.tex`.
