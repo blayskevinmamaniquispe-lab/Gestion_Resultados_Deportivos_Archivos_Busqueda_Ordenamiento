@@ -1,0 +1,772 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands,es-nodecimaldot,es-tabla]{babel}
+\usepackage[sfdefault]{FiraSans}
+\usepackage[varqu,varl]{zi4}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\usepackage{booktabs,array,tabularx,colortbl}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{listings}
+
+% ---------------- Colores institucionales ----------------
+\definecolor{navy}{HTML}{0B3D2E}
+\definecolor{navy2}{HTML}{14583F}
+\definecolor{gold}{HTML}{F2A93B}
+\definecolor{golddk}{HTML}{9A5300}
+\definecolor{paper}{HTML}{F6F7F2}
+\definecolor{paper2}{HTML}{E6ECE2}
+\definecolor{ink}{HTML}{12261E}
+\definecolor{soft}{HTML}{4A5568}
+\definecolor{cmt}{HTML}{93A4BE}
+\definecolor{str}{HTML}{8ED1C6}
+\definecolor{typ}{HTML}{BFE3A8}
+\definecolor{linea}{HTML}{CFDACB}
+\definecolor{consola}{HTML}{1C1F26}
+\definecolor{verde}{HTML}{D6F5D6}
+
+\setbeamercolor{background canvas}{bg=paper}
+\setbeamercolor{normal text}{fg=ink}
+\setbeamercolor{frametitle}{bg=navy,fg=paper}
+\setbeamercolor{framesubtitle}{fg=gold}
+\setbeamercolor{structure}{fg=navy}
+\setbeamercolor{itemize item}{fg=gold}
+\setbeamercolor{itemize subitem}{fg=golddk}
+\setbeamercolor{enumerate item}{fg=golddk}
+\setbeamercolor{alerted text}{fg=golddk}
+\setbeamercolor{foot1}{bg=navy,fg=paper}
+\setbeamercolor{foot2}{bg=navy2,fg=paper}
+\setbeamercolor{foot3}{bg=gold,fg=navy}
+\setbeamercolor{section in toc}{fg=navy}
+\setbeamercolor{section number projected}{bg=gold,fg=navy}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamerfont{framesubtitle}{size=\scriptsize,series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{section in toc}[circle]
+\setlength{\leftmargini}{1.4em}
+
+\setbeamersize{text margin left=0.5cm,text margin right=0.5cm}
+\makeatletter
+\setbeamertemplate{frametitle}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[navy] (current page.north west) rectangle ([yshift=-1.22cm]current page.north east);
+    \fill[gold] ([yshift=-1.22cm]current page.north west) rectangle ([yshift=-1.29cm]current page.north east);
+    \ifx\insertframesubtitle\@empty
+      \node[anchor=west, text=paper, font=\Large\bfseries, inner sep=0pt]
+        at ([xshift=0.5cm,yshift=-0.62cm]current page.north west) {\insertframetitle};
+    \else
+      \node[anchor=base west, text=gold, font=\scriptsize\bfseries, inner sep=0pt]
+        at ([xshift=0.5cm,yshift=-0.45cm]current page.north west) {\insertframesubtitle};
+      \node[anchor=base west, text=paper, font=\Large\bfseries, inner sep=0pt]
+        at ([xshift=0.5cm,yshift=-0.98cm]current page.north west) {\insertframetitle};
+    \fi
+  \end{tikzpicture}%
+  \vbox to 0.95cm{}%
+}
+\makeatother
+
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox{%
+  \begin{beamercolorbox}[wd=.36\paperwidth,ht=2.6ex,dp=1.2ex,leftskip=0.6cm]{foot1}%
+    \tiny Mamani Quispe Blays Kevin \,·\, Código 256142%
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.52\paperwidth,ht=2.6ex,dp=1.2ex,leftskip=0.4cm]{foot2}%
+    \tiny \footlabel%
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.12\paperwidth,ht=2.6ex,dp=1.2ex,center]{foot3}%
+    \tiny\bfseries \insertframenumber\,/\,\inserttotalframenumber%
+  \end{beamercolorbox}}%
+}
+
+% Diapositiva de sección (agenda con la sección actual resaltada)
+\AtBeginSection[]{%
+  \begin{frame}{Contenido}
+    \tableofcontents[currentsection,hideallsubsections]
+  \end{frame}}
+
+% ---------------- Código C++ ----------------
+\lstdefinestyle{cpp}{
+  language=C++,
+  basicstyle=\ttfamily\fontsize{7.3}{8.7}\selectfont\color{paper},
+  keywordstyle=\color{gold}\bfseries,
+  morekeywords={sizeof,bool,true,false},
+  commentstyle=\color{cmt},
+  stringstyle=\color{str},
+  emph={ifstream,ofstream,fstream,Partido,Equipo,ios,cout,string},
+  emphstyle=\color{typ},
+  numbers=left, numberstyle=\tiny\color{cmt}, numbersep=7pt,
+  showstringspaces=false, columns=fullflexible, keepspaces=true,
+  breaklines=true, tabsize=4, upquote=true
+}
+\newtcblisting{codigo}[1][]{listing only, enhanced, colback=navy, colframe=navy,
+  arc=2mm, boxrule=0pt, left=6.5mm, right=2mm, top=1mm, bottom=1mm,
+  listing options={style=cpp}, #1}
+\newtcblisting{consola}[1][]{listing only, enhanced, colback=consola, colframe=consola,
+  arc=2mm, boxrule=0pt, left=3mm, right=2mm, top=1mm, bottom=1mm,
+  listing options={basicstyle=\ttfamily\fontsize{7.3}{8.7}\selectfont\color{verde},columns=fullflexible,keepspaces=true,showstringspaces=false,upquote=true}, #1}
+
+% ---------------- Cajas ----------------
+\newtcolorbox{tarjeta}[2][]{enhanced, colback=white, colframe=linea, boxrule=0.6pt, arc=2mm,
+  left=2.5mm, right=2.5mm, top=1.5mm, bottom=1.5mm,
+  title={#2}, coltitle=navy, colbacktitle=white, fonttitle=\bfseries\small,
+  attach title to upper={\par\smallskip}, halign=left, #1}
+\newtcolorbox{destacada}[2][]{enhanced, colback=navy, colframe=navy, coltext=paper, boxrule=0pt, arc=2mm,
+  left=2.5mm, right=2.5mm, top=1.5mm, bottom=1.5mm,
+  title={#2}, coltitle=gold, colbacktitle=navy, fonttitle=\bfseries\small,
+  attach title to upper={\par\smallskip}, halign=left, #1}
+\newcommand{\etiqueta}[1]{{\scriptsize\bfseries\color{golddk}#1}}
+\newcommand{\mono}[1]{\texttt{#1}}
+
+% ---------------- Portada ----------------
+\newcommand{\portada}{%
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[navy] (current page.south west) rectangle (current page.north east);
+  \fill[gold] (current page.north west) rectangle ([yshift=-4pt]current page.north east);
+  \fill[navy2] (current page.south west) rectangle ([yshift=1.55cm]current page.south east);
+  \fill[gold] ([yshift=1.55cm]current page.south west) rectangle ([yshift=1.62cm]current page.south east);
+  % Logos (coloque logo_unap.png y logo_epiei.png junto a este .tex)
+  \IfFileExists{logo_unap.png}{\node[anchor=north west] at ([xshift=0.7cm,yshift=-0.45cm]current page.north west) {\includegraphics[height=1.35cm]{logo_unap.png}};}{}
+  \IfFileExists{logo_epiei.png}{\node[anchor=north east] at ([xshift=-0.7cm,yshift=-0.45cm]current page.north east) {\includegraphics[height=1.35cm]{logo_epiei.png}};}{}
+  \node[anchor=north, align=center, text=paper, font=\scriptsize\bfseries] at ([yshift=-0.6cm]current page.north)
+    {UNIVERSIDAD NACIONAL DEL ALTIPLANO -- PUNO\\[1pt]
+     {\color{gold}Escuela Profesional de Ingeniería Estadística e Informática}};
+  \node[anchor=west, align=left, text width=13.5cm] at ([xshift=0.9cm,yshift=0.35cm]current page.west) {%
+    {\color{gold}\small\bfseries Estructuras de Datos \;·\; Exposición de curso \;·\; \videonum}\\[6pt]
+    {\color{paper}\fontsize{30}{34}\selectfont\bfseries \titulotema}\\[8pt]
+    {\color{paper!80!navy}\large Aplicación: \textbf{\color{paper}Gestión de resultados deportivos}}};
+  \node[anchor=west, align=left, text=paper, font=\small] at ([xshift=0.9cm,yshift=0.78cm]current page.south west)
+    {\textbf{Mamani Quispe Blays Kevin} \quad{\color{gold}|}\quad Código: 256142};
+  \node[anchor=east, align=right, text=paper!80!navy, font=\small] at ([xshift=-0.9cm,yshift=0.78cm]current page.south east)
+    {Docente: Prof. Fred Torres Cruz\\Puno, diciembre de 2026};
+\end{tikzpicture}
+\end{frame}}
+
+\newcommand{\footlabel}{Tema 2: Búsqueda y ordenamiento \,·\, Gestión de resultados deportivos}
+\newcommand{\titulotema}{Búsqueda y ordenamiento}
+\newcommand{\videonum}{Video 2}
+\title{Búsqueda y ordenamiento}
+\subtitle{Aplicación: Gestión de resultados deportivos}
+\author{Mamani Quispe Blays Kevin (256142)}
+\date{Diciembre de 2026}
+
+\begin{document}
+
+\portada
+
+% =====================================================
+\section{Introducción}
+% =====================================================
+
+\begin{frame}{Continuamos con la gestión de resultados}{Del Tema 1 al Tema 2}
+  \centering
+  \begin{tikzpicture}[
+      caja/.style={rounded corners=3pt, minimum height=1.2cm, align=center, font=\footnotesize, text width=3.0cm},
+      fl/.style={-{Stealth[length=7pt]}, very thick, gold}]
+    \node[caja, fill=white, draw=linea] (a) {\textbf{partidos.dat}\\creado en el Tema 1};
+    \node[caja, fill=white, draw=linea, right=0.7cm of a] (b) {\mono{cargarPartidos()}\\archivo $\rightarrow$ arreglo};
+    \node[caja, fill=navy, text=paper, right=0.7cm of b] (c) {\textbf{Tabla de posiciones}\\búsqueda lineal};
+    \node[caja, fill=navy, text=paper, right=0.7cm of c] (d) {\textbf{Ordenar y buscar}\\burbuja · selección · inserción · binaria};
+    \draw[fl] (a) -- (b); \draw[fl] (b) -- (c); \draw[fl] (c) -- (d);
+  \end{tikzpicture}
+  \vspace{8pt}
+  \begin{columns}[T]
+    \column{0.31\textwidth}
+    \begin{tarjeta}{Tabla de posiciones}
+      ¿Quién va primero? Ordenar por \textbf{puntos} y diferencia de goles.
+    \end{tarjeta}
+    \column{0.31\textwidth}
+    \begin{tarjeta}{Equipos A--Z}
+      Listar los equipos en orden \textbf{alfabético}.
+    \end{tarjeta}
+    \column{0.31\textwidth}
+    \begin{destacada}{Consultar un partido}
+      Encontrar rápido un partido por su \textbf{código}.
+    \end{destacada}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Objetivos}{Introducción}
+  \begin{destacada}{Objetivo general}
+    Aplicar algoritmos de \textbf{búsqueda} y \textbf{ordenamiento} sobre los partidos guardados
+    en el archivo del Tema 1 para generar la tabla de posiciones y consultar resultados.
+  \end{destacada}
+  \vspace{4pt}
+  \begin{tarjeta}{Objetivos específicos}
+    \begin{itemize}\setlength\itemsep{2pt}
+      \item Explicar la búsqueda lineal y la búsqueda binaria, y cuándo usar cada una.
+      \item Explicar los métodos burbuja, selección e inserción y su complejidad.
+      \item Implementarlos en C++ sobre arreglos de \mono{struct Partido} y \mono{struct Equipo}.
+      \item Comparar la eficiencia contando el número de comparaciones.
+    \end{itemize}
+  \end{tarjeta}
+\end{frame}
+
+% =====================================================
+\section{Fundamentos: búsqueda}
+% =====================================================
+
+\begin{frame}{Búsqueda lineal vs. búsqueda binaria}{Búsqueda}
+  \begin{center}
+    \textbf{Buscar} es localizar un elemento con un valor dado (la \textbf{clave}) dentro de una colección.
+  \end{center}
+  \vspace{2pt}
+  \centering\small\renewcommand{\arraystretch}{1.35}
+  \begin{tabular}{>{\bfseries}p{3.0cm} >{\raggedright\arraybackslash}p{5.2cm} >{\raggedright\arraybackslash}p{5.6cm}}
+    \toprule
+    \rowcolor{navy}\color{paper} & \color{paper}\textbf{Lineal (secuencial)} & \color{paper}\textbf{Binaria} \\
+    \midrule
+    Requisito & Ninguno & Arreglo \textbf{ordenado} por la clave \\
+    Estrategia & Revisa los elementos uno por uno & Compara con el centro y descarta la mitad \\
+    Mejor caso & $O(1)$ & $O(1)$ \\
+    Peor caso & $O(n)$ & $O(\log_2 n)$ \\
+    En el sistema & Buscar un \textbf{equipo} por nombre & Buscar un \textbf{partido} por código \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Búsqueda binaria paso a paso}{Buscar el partido 108 entre 10 partidos ordenados}
+  \centering
+  \begin{tikzpicture}[
+      c/.style={draw=linea, minimum width=1.32cm, minimum height=0.72cm, font=\footnotesize\ttfamily, inner sep=0pt},
+      fuera/.style={c, fill=paper2, text=soft!60},
+      dentro/.style={c, fill=white},
+      medio/.style={c, fill=gold, draw=gold, text=navy, font=\footnotesize\ttfamily\bfseries},
+      hall/.style={c, fill=navy, draw=navy, text=gold, font=\footnotesize\ttfamily\bfseries}]
+    \foreach \i in {0,...,9} \node[font=\tiny, text=soft] at (\i*1.36, 0.6) {[\i]};
+    \node[anchor=east, font=\scriptsize\bfseries, text=navy] at (-0.8,0) {Paso 1};
+    \foreach \i in {0,...,9} {
+      \pgfmathtruncatemacro{\v}{101+\i}
+      \ifnum\i=4 \node[medio] at (\i*1.36,0) {\v}; \else \node[dentro] at (\i*1.36,0) {\v}; \fi }
+    \node[anchor=west, font=\scriptsize, text=ink, align=left] at (-0.68,-0.68)
+      {izq = 0, der = 9, medio = 4 \;$\rightarrow$\; 105 < 108 \;$\Rightarrow$\; \textbf{izq = 5} (se descarta la mitad izquierda)};
+    \node[anchor=east, font=\scriptsize\bfseries, text=navy] at (-0.8,-1.55) {Paso 2};
+    \foreach \i in {0,...,9} {
+      \pgfmathtruncatemacro{\v}{101+\i}
+      \ifnum\i<5 \node[fuera] at (\i*1.36,-1.55) {\v};
+      \else\ifnum\i=7 \node[hall] at (\i*1.36,-1.55) {\v}; \else \node[dentro] at (\i*1.36,-1.55) {\v}; \fi\fi }
+    \node[anchor=west, font=\scriptsize, text=ink, align=left] at (-0.68,-2.23)
+      {izq = 5, der = 9, medio = 7 \;$\rightarrow$\; 108 = 108 \;$\Rightarrow$\; \textbf{¡encontrado!} (Juventud Puno 1 -- 0 Real Chucuito)};
+  \end{tikzpicture}
+  \vspace{8pt}
+  \begin{columns}[T]
+    \column{0.47\textwidth}
+    \begin{tarjeta}{Binaria: 2 comparaciones}
+      Cada paso reduce a la mitad el rango; con 10 partidos, como máximo 4 pasos.
+    \end{tarjeta}
+    \column{0.47\textwidth}
+    \begin{tarjeta}{Lineal: hasta 10 comparaciones}
+      Revisaría 101, 102, \ldots{} hasta llegar a 108 (8 comparaciones).
+    \end{tarjeta}
+  \end{columns}
+\end{frame}
+
+% =====================================================
+\section{Fundamentos: ordenamiento}
+% =====================================================
+
+\begin{frame}{Métodos de ordenamiento}{Ordenamiento}
+  \begin{center}
+    \textbf{Ordenar} es reorganizar los elementos según una clave, en orden ascendente o descendente.
+  \end{center}
+  \centering\small\renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{>{\bfseries}m{2.2cm} >{\centering\arraybackslash}m{1.95cm} >{\centering\arraybackslash}m{1.95cm} >{\centering\arraybackslash}m{1.95cm} >{\raggedright\arraybackslash}m{5.0cm}}
+    \toprule
+    \rowcolor{navy}\color{paper}Método & \color{paper}\textbf{Mejor} & \color{paper}\textbf{Promedio} & \color{paper}\textbf{Peor} & \color{paper}\textbf{Idea} \\
+    \midrule
+    Burbuja & $O(n)$\textsuperscript{*} & $O(n^2)$ & $O(n^2)$ & Intercambia elementos vecinos desordenados \\
+    Selección & $O(n^2)$ & $O(n^2)$ & $O(n^2)$ & Busca el menor y lo coloca al inicio \\
+    Inserción & $O(n)$ & $O(n^2)$ & $O(n^2)$ & Inserta cada elemento en la parte ya ordenada \\
+    Quicksort & $O(n\log n)$ & $O(n\log n)$ & $O(n^2)$ & Divide alrededor de un pivote \\
+    Mergesort & $O(n\log n)$ & $O(n\log n)$ & $O(n\log n)$ & Divide en mitades y las mezcla \\
+    \bottomrule
+  \end{tabular}\\[4pt]
+  \raggedright\scriptsize\color{soft}
+  \textsuperscript{*} Con la bandera \mono{huboCambio}, burbuja termina en una pasada si el arreglo ya está ordenado.
+  En este trabajo se implementan los tres primeros (métodos simples, ordenamiento interno).
+\end{frame}
+
+\begin{frame}{¿Cómo trabaja cada método?}{Ordenamiento}
+  \centering
+  \begin{tikzpicture}[
+      c/.style={draw=linea, fill=white, minimum width=0.78cm, minimum height=0.55cm, font=\scriptsize\ttfamily, inner sep=0pt},
+      g/.style={c, fill=gold, draw=gold, text=navy, font=\scriptsize\ttfamily\bfseries},
+      n/.style={c, fill=navy, draw=navy, text=paper},
+      t/.style={font=\scriptsize\bfseries, text=navy, anchor=west}]
+    \node[t] at (-0.4,0.75) {Burbuja: compara vecinos e intercambia};
+    \foreach \x/\v/\s in {0/4/c,1/9/g,2/2/g,3/7/c,4/1/c} \node[\s] at (\x*0.82,0) {\v};
+    \node[font=\scriptsize, text=soft] at (4.6,0) {$\rightarrow$};
+    \foreach \x/\v/\s in {0/4/c,1/2/g,2/9/g,3/7/c,4/1/c} \node[\s] at (5.3+\x*0.82,0) {\v};
+    \node[t] at (-0.4,-0.6) {Selección: elige el menor y lo pone al inicio};
+    \foreach \x/\v/\s in {0/4/g,1/9/c,2/2/c,3/7/c,4/1/g} \node[\s] at (\x*0.82,-1.35) {\v};
+    \node[font=\scriptsize, text=soft] at (4.6,-1.35) {$\rightarrow$};
+    \foreach \x/\v/\s in {0/1/n,1/9/c,2/2/c,3/7/c,4/4/c} \node[\s] at (5.3+\x*0.82,-1.35) {\v};
+    \node[t] at (-0.4,-1.95) {Inserción: inserta en la parte ya ordenada};
+    \foreach \x/\v/\s in {0/2/n,1/4/n,2/9/n,3/7/g,4/1/c} \node[\s] at (\x*0.82,-2.7) {\v};
+    \node[font=\scriptsize, text=soft] at (4.6,-2.7) {$\rightarrow$};
+    \foreach \x/\v/\s in {0/2/n,1/4/n,2/7/g,3/9/n,4/1/c} \node[\s] at (5.3+\x*0.82,-2.7) {\v};
+  \end{tikzpicture}
+  \hfill
+  \begin{minipage}[c]{0.36\textwidth}\small
+    \begin{tarjeta}{En el sistema deportivo}
+      \begin{itemize}\setlength\itemsep{2pt}
+        \item \textbf{Burbuja}: tabla de posiciones por puntos.
+        \item \textbf{Selección}: equipos por nombre (A--Z).
+        \item \textbf{Inserción}: partidos por código, para la binaria.
+      \end{itemize}
+    \end{tarjeta}
+    {\scriptsize\color{soft}\colorbox{gold}{\strut\,\,}\, elementos comparados \quad \colorbox{navy}{\strut\,\,}\, parte ordenada}
+  \end{minipage}
+\end{frame}
+
+% =====================================================
+\section{Aplicación: gestión de resultados deportivos}
+% =====================================================
+
+\begin{frame}[fragile]{Cargar los partidos del Tema 1}{Aplicación}
+  \begin{columns}[T]
+    \column{0.68\textwidth}
+\begin{codigo}
+struct Partido {            // mismo registro del Tema 1
+    int  codigo;
+    char local[20];
+    int  golesLocal;
+    int  golesVisita;
+    char visitante[20];
+};
+
+// Carga en un arreglo los partidos guardados en el archivo
+int cargarPartidos(Partido v[]) {
+    ifstream f(ARCH_BIN, ios::binary);
+    int n = 0;
+    while (n < MAX && f.read(reinterpret_cast<char*>(&v[n]),
+                             sizeof(Partido)))
+        n++;
+    return n;
+}
+\end{codigo}
+    \column{0.29\textwidth}
+    \small
+    \begin{itemize}\setlength\itemsep{4pt}
+      \item Es el \textbf{mismo registro} de 52 bytes del Tema 1.
+      \item \mono{cargarPartidos} lee \mono{partidos.dat} y llena el arreglo.
+      \item El programa agrega los 6 partidos de la fecha 2: en total \textbf{10 partidos}, con códigos desordenados.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{La tabla de posiciones: \texttt{struct Equipo}}{Aplicación}
+  \begin{columns}[T]
+    \column{0.66\textwidth}
+\begin{codigo}
+struct Equipo {             // una fila de la tabla de posiciones
+    char nombre[20];
+    int  pj, pg, pe, pp, gf, gc, pts;
+};
+
+int dif(const Equipo& e) { return e.gf - e.gc; }
+
+// Suma el resultado de un partido a la fila de un equipo
+void sumar(Equipo& e, int gf, int gc) {
+    e.pj++; e.gf += gf; e.gc += gc;
+    if (gf > gc)       { e.pg++; e.pts += 3; }
+    else if (gf == gc) { e.pe++; e.pts += 1; }
+    else                 e.pp++;
+}
+\end{codigo}
+    \column{0.31\textwidth}
+    \small
+    \begin{itemize}\setlength\itemsep{4pt}
+      \item Cada \mono{Equipo} es una fila: partidos jugados, ganados, empatados, perdidos, goles a favor y en contra, y puntos.
+      \item \mono{sumar}: victoria = 3 puntos, empate = 1, derrota = 0.
+      \item \mono{dif} = goles a favor $-$ goles en contra.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Búsqueda lineal: armar la tabla}{Búsqueda en C++}
+  \begin{columns}[T]
+    \column{0.68\textwidth}
+\begin{codigo}
+// LINEAL: busca un equipo por nombre, no necesita orden
+int busquedaLineal(Equipo t[], int m, const char* nom,
+                   int& comp) {
+    comp = 0;
+    for (int i = 0; i < m; i++) {
+        comp++;
+        if (strcmp(t[i].nombre, nom) == 0) return i;
+    }
+    return -1;
+}
+\end{codigo}
+    \column{0.29\textwidth}
+    \small
+    \begin{itemize}\setlength\itemsep{4pt}
+      \item Busca un equipo por \textbf{nombre} con \mono{strcmp}; no necesita orden.
+      \item \mono{comp} cuenta las comparaciones.
+      \item Devuelve la posición o \mono{-1} si el equipo aún no está.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Construir la tabla con la búsqueda lineal}{Aplicación}
+  \begin{columns}[T]
+    \column{0.68\textwidth}
+\begin{codigo}
+// Arma la tabla de posiciones usando la busqueda lineal
+int construirTabla(Partido v[], int n, Equipo t[]) {
+    int m = 0, comp;
+    for (int i = 0; i < n; i++) {
+        const char* eq[2] = {v[i].local, v[i].visitante};
+        for (int k = 0; k < 2; k++) {
+            int pos = busquedaLineal(t, m, eq[k], comp);
+            if (pos == -1) {                 // equipo nuevo
+                t[m] = Equipo{};
+                strcpy(t[m].nombre, eq[k]);
+                pos = m++;
+            }
+            int gl = v[i].golesLocal, gv = v[i].golesVisita;
+            if (k == 0) sumar(t[pos], gl, gv);   // como local
+            else        sumar(t[pos], gv, gl);   // como visitante
+        }
+    }
+    return m;
+}
+\end{codigo}
+    \column{0.29\textwidth}
+    \small
+    \begin{itemize}\setlength\itemsep{4pt}
+      \item Por cada partido se buscan el local y el visitante en la tabla.
+      \item Si no existe (\mono{-1}), se agrega el equipo nuevo.
+      \item Luego se suma el resultado a cada equipo.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Burbuja: tabla de posiciones}{Ordenamiento en C++}
+  \begin{columns}[T]
+    \column{0.68\textwidth}
+\begin{codigo}
+// BURBUJA: tabla de posiciones (puntos y luego diferencia)
+void burbujaPorPuntos(Equipo t[], int m) {
+    for (int i = 0; i < m - 1; i++) {
+        bool huboCambio = false;
+        for (int j = 0; j < m - 1 - i; j++) {
+            bool menor = t[j].pts < t[j + 1].pts ||
+                         (t[j].pts == t[j + 1].pts &&
+                          dif(t[j]) < dif(t[j + 1]));
+            if (menor) {
+                swap(t[j], t[j + 1]);
+                huboCambio = true;
+            }
+        }
+        if (!huboCambio) break;        // ya esta ordenado
+    }
+}
+\end{codigo}
+    \column{0.29\textwidth}
+    \small
+    \begin{itemize}\setlength\itemsep{4pt}
+      \item Compara cada equipo con el siguiente y los \textbf{intercambia} si están en desorden.
+      \item Criterio: más \textbf{puntos}; si empatan, mejor \textbf{diferencia de goles}.
+      \item \mono{huboCambio} detiene el método si ya está ordenado.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Selección: equipos por nombre}{Ordenamiento en C++}
+  \begin{columns}[T]
+    \column{0.66\textwidth}
+\begin{codigo}
+// SELECCION: equipos por nombre (A-Z)
+void seleccionPorNombre(Equipo t[], int m) {
+    for (int i = 0; i < m - 1; i++) {
+        int menor = i;
+        for (int j = i + 1; j < m; j++)
+            if (strcmp(t[j].nombre, t[menor].nombre) < 0)
+                menor = j;
+        if (menor != i) swap(t[i], t[menor]);
+    }
+}
+\end{codigo}
+    \column{0.31\textwidth}
+    \small
+    \begin{itemize}\setlength\itemsep{4pt}
+      \item Busca la posición del \textbf{menor} nombre en la parte no ordenada.
+      \item Lo intercambia con la posición \mono{i}: un solo \mono{swap} por vuelta.
+      \item \mono{strcmp} devuelve $< 0$ si el primer nombre va antes.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Inserción: partidos por código}{Ordenamiento en C++}
+  \begin{columns}[T]
+    \column{0.66\textwidth}
+\begin{codigo}
+// INSERCION: partidos por codigo (necesario para la binaria)
+void insercionPorCodigo(Partido v[], int n) {
+    for (int i = 1; i < n; i++) {
+        Partido clave = v[i];
+        int j = i - 1;
+        while (j >= 0 && v[j].codigo > clave.codigo) {
+            v[j + 1] = v[j];           // desplazar a la derecha
+            j--;
+        }
+        v[j + 1] = clave;
+    }
+}
+\end{codigo}
+    \column{0.31\textwidth}
+    \small
+    \begin{itemize}\setlength\itemsep{4pt}
+      \item Toma el partido \mono{clave} y desplaza a la derecha los de código mayor.
+      \item Lo inserta en su lugar dentro de la parte ya ordenada.
+      \item Deja los partidos ordenados por código para poder usar la búsqueda binaria.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Búsqueda binaria por código de partido}{Búsqueda en C++}
+  \begin{columns}[T]
+    \column{0.66\textwidth}
+\begin{codigo}
+// BINARIA: busca un partido por codigo; DEBE estar ordenado
+int busquedaBinaria(Partido v[], int n, int cod, int& comp) {
+    int izq = 0, der = n - 1;
+    comp = 0;
+    while (izq <= der) {
+        int medio = (izq + der) / 2;
+        comp++;
+        if (v[medio].codigo == cod) return medio;
+        if (v[medio].codigo < cod) izq = medio + 1;
+        else                       der = medio - 1;
+    }
+    return -1;
+}
+\end{codigo}
+    \column{0.31\textwidth}
+    \small
+    \begin{itemize}\setlength\itemsep{4pt}
+      \item Requiere los partidos \textbf{ordenados por código} (inserción).
+      \item \mono{medio = (izq + der) / 2}.
+      \item Si el código del medio es menor, busca a la derecha; si es mayor, a la izquierda.
+      \item Termina cuando \mono{izq > der}: no existe.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Programa principal (1/2)}{Aplicación}
+  \begin{columns}[T]
+    \column{0.68\textwidth}
+\begin{codigo}
+int main() {
+    Partido partidos[MAX];
+    Equipo  tabla[MAX];
+    int n = cargarPartidos(partidos);
+    if (n <= 4) {              // solo hay partidos del Tema 1
+        registrarFecha2();
+        n = cargarPartidos(partidos);
+    }
+    int m = construirTabla(partidos, n, tabla);
+    int comp, p;
+
+    cout << "=== " << n << " PARTIDOS LEIDOS ===\n";
+    for (int i = 0; i < n; i++) mostrarPartido(partidos[i]);
+
+    burbujaPorPuntos(tabla, m);
+    cout << "\n=== TABLA DE POSICIONES (Burbuja) ===\n";
+    mostrarTabla(tabla, m);
+
+    seleccionPorNombre(tabla, m);
+    cout << "\n=== EQUIPOS A-Z (Seleccion) ===\n";
+    mostrarTabla(tabla, m);
+\end{codigo}
+    \column{0.29\textwidth}
+    \small
+    \begin{enumerate}\setlength\itemsep{3pt}
+      \item Carga los partidos de \mono{partidos.dat}.
+      \item Si solo están los 4 del Tema 1, registra la fecha 2.
+      \item Arma la tabla de posiciones.
+      \item Ordena con \textbf{burbuja} y con \textbf{selección}.
+    \end{enumerate}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Programa principal (2/2)}{Aplicación}
+  \begin{columns}[T]
+    \column{0.68\textwidth}
+\begin{codigo}[listing options={style=cpp,firstnumber=23}]
+    const char* eq = "Real Chucuito";
+    p = busquedaLineal(tabla, m, eq, comp);
+    cout << "\nLineal '" << eq << "': pos " << p << ", "
+         << tabla[p].pts << " pts, " << comp << " comp.\n";
+
+    insercionPorCodigo(partidos, n);
+    cout << "\n=== PARTIDOS POR CODIGO (Insercion) ===\n";
+    for (int i = 0; i < n; i++) mostrarPartido(partidos[i]);
+
+    p = busquedaBinaria(partidos, n, 108, comp);
+    cout << "\nBinaria partido 108: "
+         << (p == -1 ? "no existe" : partidos[p].local)
+         << ", " << comp << " comp.\n";
+
+    p = busquedaBinaria(partidos, n, 115, comp);
+    cout << "Binaria partido 115: "
+         << (p == -1 ? "no existe" : partidos[p].local)
+         << ", " << comp << " comp.\n";
+    return 0;
+}
+\end{codigo}
+    \column{0.29\textwidth}
+    \small
+    \begin{enumerate}\setcounter{enumi}{4}\setlength\itemsep{3pt}
+      \item Búsqueda \textbf{lineal} de un equipo.
+      \item Ordena los partidos con \textbf{inserción}.
+      \item Búsqueda \textbf{binaria}: el partido 108 (existe) y el 115 (no existe).
+    \end{enumerate}
+  \end{columns}
+\end{frame}
+
+% =====================================================
+\section{Demostración y conclusiones}
+% =====================================================
+
+\begin{frame}[fragile]{Ejecución (1/2): partidos y tabla de posiciones}{Demostración}
+  \begin{columns}[T]
+    \column{0.49\textwidth}
+    \etiqueta{Partidos leídos de partidos.dat}
+\begin{consola}
+=== 10 PARTIDOS LEIDOS ===
+101  Juventud Puno      2 - 1  Union Juliaca
+102  Real Chucuito      1 - 0  Atletico Lampa
+103  Dep. Titicaca      1 - 3  Estrella Andina
+104  Union Juliaca      2 - 2  Real Chucuito
+107  Estrella Andina    2 - 0  Juventud Puno
+105  Union Juliaca      3 - 1  Dep. Titicaca
+110  Atletico Lampa     1 - 1  Juventud Puno
+106  Real Chucuito      0 - 2  Estrella Andina
+109  Dep. Titicaca      2 - 2  Atletico Lampa
+108  Juventud Puno      1 - 0  Real Chucuito
+\end{consola}
+    \column{0.49\textwidth}
+    \etiqueta{Después de burbuja: tabla de posiciones}
+\begin{consola}
+=== TABLA DE POSICIONES (Burbuja) ===
+Equipo             PJ PG PE PP GF GC DIF PTS
+Estrella Andina     3  3  0  0  7  1   6   9
+Juventud Puno       4  2  1  1  4  4   0   7
+Union Juliaca       3  1  1  1  6  5   1   4
+Real Chucuito       4  1  1  2  3  5  -2   4
+Atletico Lampa      3  0  2  1  3  4  -1   2
+Dep. Titicaca       3  0  1  2  4  8  -4   1
+\end{consola}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Ejecución (2/2): equipos A--Z, partidos por código y búsquedas}{Demostración}
+  \begin{columns}[T]
+    \column{0.49\textwidth}
+    \etiqueta{Selección por nombre + búsqueda lineal}
+\begin{consola}
+=== EQUIPOS A-Z (Seleccion) ===
+Equipo             PJ PG PE PP GF GC DIF PTS
+Atletico Lampa      3  0  2  1  3  4  -1   2
+Dep. Titicaca       3  0  1  2  4  8  -4   1
+Estrella Andina     3  3  0  0  7  1   6   9
+Juventud Puno       4  2  1  1  4  4   0   7
+Real Chucuito       4  1  1  2  3  5  -2   4
+Union Juliaca       3  1  1  1  6  5   1   4
+
+Lineal 'Real Chucuito': pos 4, 4 pts, 5 comp.
+\end{consola}
+    \column{0.49\textwidth}
+    \etiqueta{Inserción por código + búsqueda binaria}
+\begin{consola}
+=== PARTIDOS POR CODIGO (Insercion) ===
+101  Juventud Puno      2 - 1  Union Juliaca
+102  Real Chucuito      1 - 0  Atletico Lampa
+103  Dep. Titicaca      1 - 3  Estrella Andina
+104  Union Juliaca      2 - 2  Real Chucuito
+105  Union Juliaca      3 - 1  Dep. Titicaca
+106  Real Chucuito      0 - 2  Estrella Andina
+107  Estrella Andina    2 - 0  Juventud Puno
+108  Juventud Puno      1 - 0  Real Chucuito
+109  Dep. Titicaca      2 - 2  Atletico Lampa
+110  Atletico Lampa     1 - 1  Juventud Puno
+
+Binaria partido 108: Juventud Puno, 2 comp.
+Binaria partido 115: no existe, 4 comp.
+\end{consola}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Análisis: ¿cuántas comparaciones se necesitan?}{Peor caso}
+  \centering\small\renewcommand{\arraystretch}{1.35}
+  \begin{tabular}{p{4.2cm} r r}
+    \toprule
+    \rowcolor{navy}\color{paper}\textbf{Número de partidos ($n$)} & \color{paper}\textbf{Lineal ($n$)} & \color{paper}\textbf{Binaria ($\lfloor\log_2 n\rfloor+1$)} \\
+    \midrule
+    10 (este ejemplo) & 10 & 4 \\
+    1\,000 & 1\,000 & 10 \\
+    100\,000 & 100\,000 & 17 \\
+    1\,000\,000 & 1\,000\,000 & 20 \\
+    \bottomrule
+  \end{tabular}
+  \vspace{8pt}
+  \begin{columns}[T]
+    \column{0.47\textwidth}
+    \begin{tarjeta}{En nuestra ejecución}
+      Lineal («Real Chucuito»): \textbf{5} comparaciones.\\
+      Binaria (partido 108): \textbf{2}; partido 115 inexistente: \textbf{4}.
+    \end{tarjeta}
+    \column{0.47\textwidth}
+    \begin{destacada}{Conclusión práctica}
+      Si se consulta muchas veces, conviene ordenar una vez y usar búsqueda binaria.
+    \end{destacada}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Conclusiones}
+  \begin{columns}[T]
+    \column{0.47\textwidth}
+    \begin{tarjeta}{\color{golddk}01\; \color{navy}Secuencia con el Tema 1}
+      Los partidos guardados en \mono{partidos.dat} se cargan a un arreglo para procesarlos.
+    \end{tarjeta}
+    \begin{tarjeta}{\color{golddk}02\; \color{navy}Ordenamiento}
+      Burbuja, selección e inserción son $O(n^2)$ y suficientes para un torneo pequeño.
+    \end{tarjeta}
+    \column{0.47\textwidth}
+    \begin{tarjeta}{\color{golddk}03\; \color{navy}Búsqueda}
+      La lineal arma la tabla sin necesitar orden; la binaria es $O(\log n)$ pero exige orden.
+    \end{tarjeta}
+    \begin{destacada}{04\; Resultados deportivos}
+      Obtenemos la tabla de posiciones, los equipos A--Z y la consulta rápida de partidos.
+    \end{destacada}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Referencias}
+  \small
+  \begin{itemize}\setlength\itemsep{6pt}
+    \item Material del curso Estructura de Datos. Aula virtual UNA Puno, 2026.
+    \item Joyanes Aguilar, L. (2006). \emph{Programación en C++: algoritmos, estructuras de datos y objetos} (2.ª ed.). McGraw-Hill.
+    \item Cormen, T. H., Leiserson, C. E., Rivest, R. L. y Stein, C. (2009). \emph{Introduction to Algorithms} (3.ª ed.). MIT Press.
+    \item Deitel, P. y Deitel, H. (2014). \emph{Cómo programar en C++} (9.ª ed.). Pearson.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[navy] (current page.south west) rectangle (current page.north east);
+  \fill[gold] (current page.north west) rectangle ([yshift=-4pt]current page.north east);
+  \node[align=center, text=paper] at (current page.center) {%
+    {\fontsize{34}{38}\selectfont\bfseries ¡Gracias!}\\[10pt]
+    {\color{gold}\large Mamani Quispe Blays Kevin \,·\, 256142}\\[4pt]
+    {\small\color{paper!80!navy} Código fuente: \texttt{tema2-busqueda-ordenamiento/resultados\_busqueda\_orden.cpp}}};
+\end{tikzpicture}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,704 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands,es-nodecimaldot,es-tabla]{babel}
+\usepackage[sfdefault]{FiraSans}
+\usepackage[varqu,varl]{zi4}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\usepackage{booktabs,array,tabularx,colortbl}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{listings}
+
+% ---------------- Colores institucionales ----------------
+\definecolor{navy}{HTML}{0B3D2E}
+\definecolor{navy2}{HTML}{14583F}
+\definecolor{gold}{HTML}{F2A93B}
+\definecolor{golddk}{HTML}{9A5300}
+\definecolor{paper}{HTML}{F6F7F2}
+\definecolor{paper2}{HTML}{E6ECE2}
+\definecolor{ink}{HTML}{12261E}
+\definecolor{soft}{HTML}{4A5568}
+\definecolor{cmt}{HTML}{93A4BE}
+\definecolor{str}{HTML}{8ED1C6}
+\definecolor{typ}{HTML}{BFE3A8}
+\definecolor{linea}{HTML}{CFDACB}
+\definecolor{consola}{HTML}{1C1F26}
+\definecolor{verde}{HTML}{D6F5D6}
+
+\setbeamercolor{background canvas}{bg=paper}
+\setbeamercolor{normal text}{fg=ink}
+\setbeamercolor{frametitle}{bg=navy,fg=paper}
+\setbeamercolor{framesubtitle}{fg=gold}
+\setbeamercolor{structure}{fg=navy}
+\setbeamercolor{itemize item}{fg=gold}
+\setbeamercolor{itemize subitem}{fg=golddk}
+\setbeamercolor{enumerate item}{fg=golddk}
+\setbeamercolor{alerted text}{fg=golddk}
+\setbeamercolor{foot1}{bg=navy,fg=paper}
+\setbeamercolor{foot2}{bg=navy2,fg=paper}
+\setbeamercolor{foot3}{bg=gold,fg=navy}
+\setbeamercolor{section in toc}{fg=navy}
+\setbeamercolor{section number projected}{bg=gold,fg=navy}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamerfont{framesubtitle}{size=\scriptsize,series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{section in toc}[circle]
+\setlength{\leftmargini}{1.4em}
+
+\setbeamersize{text margin left=0.5cm,text margin right=0.5cm}
+\makeatletter
+\setbeamertemplate{frametitle}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[navy] (current page.north west) rectangle ([yshift=-1.22cm]current page.north east);
+    \fill[gold] ([yshift=-1.22cm]current page.north west) rectangle ([yshift=-1.29cm]current page.north east);
+    \ifx\insertframesubtitle\@empty
+      \node[anchor=west, text=paper, font=\Large\bfseries, inner sep=0pt]
+        at ([xshift=0.5cm,yshift=-0.62cm]current page.north west) {\insertframetitle};
+    \else
+      \node[anchor=base west, text=gold, font=\scriptsize\bfseries, inner sep=0pt]
+        at ([xshift=0.5cm,yshift=-0.45cm]current page.north west) {\insertframesubtitle};
+      \node[anchor=base west, text=paper, font=\Large\bfseries, inner sep=0pt]
+        at ([xshift=0.5cm,yshift=-0.98cm]current page.north west) {\insertframetitle};
+    \fi
+  \end{tikzpicture}%
+  \vbox to 0.95cm{}%
+}
+\makeatother
+
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox{%
+  \begin{beamercolorbox}[wd=.36\paperwidth,ht=2.6ex,dp=1.2ex,leftskip=0.6cm]{foot1}%
+    \tiny Mamani Quispe Blays Kevin \,·\, Código 256142%
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.52\paperwidth,ht=2.6ex,dp=1.2ex,leftskip=0.4cm]{foot2}%
+    \tiny \footlabel%
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.12\paperwidth,ht=2.6ex,dp=1.2ex,center]{foot3}%
+    \tiny\bfseries \insertframenumber\,/\,\inserttotalframenumber%
+  \end{beamercolorbox}}%
+}
+
+% Diapositiva de sección (agenda con la sección actual resaltada)
+\AtBeginSection[]{%
+  \begin{frame}{Contenido}
+    \tableofcontents[currentsection,hideallsubsections]
+  \end{frame}}
+
+% ---------------- Código C++ ----------------
+\lstdefinestyle{cpp}{
+  language=C++,
+  basicstyle=\ttfamily\fontsize{7.3}{8.7}\selectfont\color{paper},
+  keywordstyle=\color{gold}\bfseries,
+  morekeywords={sizeof,bool,true,false},
+  commentstyle=\color{cmt},
+  stringstyle=\color{str},
+  emph={ifstream,ofstream,fstream,Partido,Equipo,ios,cout,string},
+  emphstyle=\color{typ},
+  numbers=left, numberstyle=\tiny\color{cmt}, numbersep=7pt,
+  showstringspaces=false, columns=fullflexible, keepspaces=true,
+  breaklines=true, tabsize=4, upquote=true
+}
+\newtcblisting{codigo}[1][]{listing only, enhanced, colback=navy, colframe=navy,
+  arc=2mm, boxrule=0pt, left=6.5mm, right=2mm, top=1mm, bottom=1mm,
+  listing options={style=cpp}, #1}
+\newtcblisting{consola}[1][]{listing only, enhanced, colback=consola, colframe=consola,
+  arc=2mm, boxrule=0pt, left=3mm, right=2mm, top=1mm, bottom=1mm,
+  listing options={basicstyle=\ttfamily\fontsize{7.3}{8.7}\selectfont\color{verde},columns=fullflexible,keepspaces=true,showstringspaces=false,upquote=true}, #1}
+
+% ---------------- Cajas ----------------
+\newtcolorbox{tarjeta}[2][]{enhanced, colback=white, colframe=linea, boxrule=0.6pt, arc=2mm,
+  left=2.5mm, right=2.5mm, top=1.5mm, bottom=1.5mm,
+  title={#2}, coltitle=navy, colbacktitle=white, fonttitle=\bfseries\small,
+  attach title to upper={\par\smallskip}, halign=left, #1}
+\newtcolorbox{destacada}[2][]{enhanced, colback=navy, colframe=navy, coltext=paper, boxrule=0pt, arc=2mm,
+  left=2.5mm, right=2.5mm, top=1.5mm, bottom=1.5mm,
+  title={#2}, coltitle=gold, colbacktitle=navy, fonttitle=\bfseries\small,
+  attach title to upper={\par\smallskip}, halign=left, #1}
+\newcommand{\etiqueta}[1]{{\scriptsize\bfseries\color{golddk}#1}}
+\newcommand{\mono}[1]{\texttt{#1}}
+
+% ---------------- Portada ----------------
+\newcommand{\portada}{%
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[navy] (current page.south west) rectangle (current page.north east);
+  \fill[gold] (current page.north west) rectangle ([yshift=-4pt]current page.north east);
+  \fill[navy2] (current page.south west) rectangle ([yshift=1.55cm]current page.south east);
+  \fill[gold] ([yshift=1.55cm]current page.south west) rectangle ([yshift=1.62cm]current page.south east);
+  % Logos (coloque logo_unap.png y logo_epiei.png junto a este .tex)
+  \IfFileExists{logo_unap.png}{\node[anchor=north west] at ([xshift=0.7cm,yshift=-0.45cm]current page.north west) {\includegraphics[height=1.35cm]{logo_unap.png}};}{}
+  \IfFileExists{logo_epiei.png}{\node[anchor=north east] at ([xshift=-0.7cm,yshift=-0.45cm]current page.north east) {\includegraphics[height=1.35cm]{logo_epiei.png}};}{}
+  \node[anchor=north, align=center, text=paper, font=\scriptsize\bfseries] at ([yshift=-0.6cm]current page.north)
+    {UNIVERSIDAD NACIONAL DEL ALTIPLANO -- PUNO\\[1pt]
+     {\color{gold}Escuela Profesional de Ingeniería Estadística e Informática}};
+  \node[anchor=west, align=left, text width=13.5cm] at ([xshift=0.9cm,yshift=0.35cm]current page.west) {%
+    {\color{gold}\small\bfseries Estructuras de Datos \;·\; Exposición de curso \;·\; \videonum}\\[6pt]
+    {\color{paper}\fontsize{30}{34}\selectfont\bfseries \titulotema}\\[8pt]
+    {\color{paper!80!navy}\large Aplicación: \textbf{\color{paper}Gestión de resultados deportivos}}};
+  \node[anchor=west, align=left, text=paper, font=\small] at ([xshift=0.9cm,yshift=0.78cm]current page.south west)
+    {\textbf{Mamani Quispe Blays Kevin} \quad{\color{gold}|}\quad Código: 256142};
+  \node[anchor=east, align=right, text=paper!80!navy, font=\small] at ([xshift=-0.9cm,yshift=0.78cm]current page.south east)
+    {Docente: Prof. Fred Torres Cruz\\Puno, diciembre de 2026};
+\end{tikzpicture}
+\end{frame}}
+
+\newcommand{\footlabel}{Tema 1: Archivos en C++ \,·\, Gestión de resultados deportivos}
+\newcommand{\titulotema}{Archivos en C++}
+\newcommand{\videonum}{Video 1}
+\title{Archivos en C++}
+\subtitle{Aplicación: Gestión de resultados deportivos}
+\author{Mamani Quispe Blays Kevin (256142)}
+\date{Diciembre de 2026}
+
+\begin{document}
+
+\portada
+
+% =====================================================
+\section{Introducción}
+% =====================================================
+
+\begin{frame}{¿Por qué guardar los resultados en archivos?}{Motivación}
+  \begin{center}
+  \begin{minipage}{0.88\textwidth}\centering\large
+  Si los resultados de un torneo solo están en variables, se \textbf{pierden} al cerrar el programa.
+  Un \textbf{archivo} los guarda en el \textbf{disco} fecha tras fecha.
+  \end{minipage}
+  \end{center}
+  \vspace{4pt}
+  \begin{columns}[T]
+    \column{0.45\textwidth}
+    \begin{tarjeta}{Memoria RAM}
+      \textbf{Volátil.} Rápida, pero los marcadores registrados desaparecen al apagar la computadora.
+    \end{tarjeta}
+    \column{0.45\textwidth}
+    \begin{destacada}{Disco (archivos)}
+      \textbf{Persistente.} Los partidos quedan guardados: se pueden consultar, corregir y publicar.
+    \end{destacada}
+  \end{columns}
+  \vspace{6pt}
+  \begin{center}\small\color{soft}
+  Una liga necesita el historial de partidos para armar la tabla de posiciones y publicar resultados.
+  \end{center}
+\end{frame}
+
+\begin{frame}{Objetivos}{Introducción}
+  \begin{destacada}{Objetivo general}
+    Implementar en C++ el almacenamiento persistente de un sistema de \textbf{gestión de resultados
+    deportivos} usando archivos binarios y de texto.
+  \end{destacada}
+  \vspace{4pt}
+  \begin{tarjeta}{Objetivos específicos}
+    \begin{itemize}\setlength\itemsep{2pt}
+      \item Explicar los conceptos de campo, registro, archivo y flujo (\emph{stream}).
+      \item Diferenciar archivos de texto y binarios, y el acceso secuencial y directo.
+      \item Registrar, listar, buscar y corregir partidos en el archivo \mono{partidos.dat}.
+      \item Publicar los resultados en un archivo de texto: \mono{resultados.txt}.
+    \end{itemize}
+  \end{tarjeta}
+\end{frame}
+
+% =====================================================
+\section{Fundamentos teóricos}
+% =====================================================
+
+\begin{frame}{Campo, registro y archivo}{Conceptos básicos}
+  \begin{center}
+  Un \textbf{archivo} es un conjunto de datos almacenado en \textbf{memoria secundaria}
+  e identificado por un nombre.
+  \end{center}
+  \vspace{2pt}
+  \begin{columns}[T]
+    \column{0.31\textwidth}
+    \begin{tarjeta}[height=3.1cm]{\color{golddk}01\; \color{navy}Campo}
+      Un dato del partido: código, equipo local, goles o equipo visitante.
+    \end{tarjeta}
+    \column{0.31\textwidth}
+    \begin{tarjeta}[height=3.1cm]{\color{golddk}02\; \color{navy}Registro}
+      Un partido completo con todos sus campos. En C++: \mono{struct Partido}.
+    \end{tarjeta}
+    \column{0.31\textwidth}
+    \begin{destacada}[height=3.1cm]{03\; Archivo}
+      Todos los partidos del torneo guardados en el disco: \mono{partidos.dat}.
+    \end{destacada}
+  \end{columns}
+  \vspace{6pt}
+  \begin{center}\small
+  Para leer o escribir, C++ usa \textbf{flujos} (\emph{streams}): un canal de datos entre el programa y el archivo.
+  \end{center}
+\end{frame}
+
+\begin{frame}{Archivo de texto vs. archivo binario}{Tipos de archivo}
+  \centering\small
+  \renewcommand{\arraystretch}{1.35}
+  \begin{tabular}{>{\bfseries}p{3.2cm} >{\raggedright\arraybackslash}p{4.9cm} >{\raggedright\arraybackslash}p{5.4cm}}
+    \toprule
+    \rowcolor{navy}\color{paper}Característica & \color{paper}\textbf{Texto (.txt)} & \color{paper}\textbf{Binario (.dat)} \\
+    \midrule
+    Contenido & Caracteres legibles & Bytes tal como están en memoria \\
+    Se abre con & Bloc de notas, Excel & Solo con el programa \\
+    Instrucciones & \mono{<<}, \mono{>>}, \mono{getline()} & \mono{write()}, \mono{read()} \\
+    Registro & Tamaño variable & Tamaño fijo: \mono{sizeof(Partido)} \\
+    Acceso & Secuencial & Secuencial y directo (\mono{seekg}/\mono{seekp}) \\
+    En el sistema & \mono{resultados.txt}: publicación & \mono{partidos.dat}: base de datos del torneo \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Clases de flujo y modos de apertura}{Biblioteca \texttt{<fstream>}}
+  \begin{columns}[T]
+    \column{0.38\textwidth}
+    \begin{tarjeta}{\mono{ifstream}}Flujo de entrada: \textbf{leer} del archivo.\end{tarjeta}
+    \vspace{-3pt}
+    \begin{tarjeta}{\mono{ofstream}}Flujo de salida: \textbf{escribir} en el archivo.\end{tarjeta}
+    \vspace{-3pt}
+    \begin{destacada}{\mono{fstream}}Leer \textbf{y} escribir en el mismo archivo.\end{destacada}
+    \column{0.56\textwidth}
+    \small\renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{>{\ttfamily}p{2.4cm} >{\raggedright\arraybackslash}p{5.3cm}}
+      \toprule
+      \rowcolor{navy}\color{paper}\textbf{\sffamily Modo} & \color{paper}\textbf{Significado} \\
+      \midrule
+      ios::in & Abrir para leer \\
+      ios::out & Abrir para escribir (borra el contenido) \\
+      ios::app & Escribir al final, sin borrar \\
+      ios::binary & Trabajar en modo binario \\
+      ios::trunc & Vaciar el archivo al abrirlo \\
+      ios::ate & Ubicarse al final al abrir \\
+      \bottomrule
+    \end{tabular}\\[6pt]
+    \footnotesize Los modos se combinan con \mono{|}: \mono{ios::binary | ios::app}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Las cuatro operaciones básicas}{Procedimiento}
+  \centering
+  \begin{tikzpicture}[
+      paso/.style={draw=linea, fill=white, rounded corners=3pt, minimum width=3.05cm,
+                   minimum height=1.55cm, align=center, text width=2.85cm, font=\footnotesize},
+      flecha/.style={-{Stealth[length=7pt]}, very thick, gold}]
+    \node[paso] (a) {{\color{golddk}\bfseries 01}\\\textbf{Abrir}\\[1pt]flujo + nombre + modo};
+    \node[paso, right=0.55cm of a] (b) {{\color{golddk}\bfseries 02}\\\textbf{Verificar}\\[1pt]¿se abrió el archivo?};
+    \node[paso, right=0.55cm of b, fill=navy, draw=navy, text=paper] (c) {{\color{gold}\bfseries 03}\\\textbf{Leer / escribir}\\[1pt]\mono{read()} / \mono{write()}};
+    \node[paso, right=0.55cm of c] (d) {{\color{golddk}\bfseries 04}\\\textbf{Cerrar}\\[1pt]\mono{close()}};
+    \draw[flecha] (a) -- (b); \draw[flecha] (b) -- (c); \draw[flecha] (c) -- (d);
+  \end{tikzpicture}
+  \vspace{4pt}
+\begin{codigo}[listing options={style=cpp,numbers=none},left=3mm]
+ofstream f(ARCH_BIN, ios::binary | ios::app);                 // 1. abrir
+if (!f) { cout << "Error al abrir el archivo\n"; return; }    // 2. verificar
+f.write(reinterpret_cast<const char*>(&p), sizeof(Partido));  // 3. escribir
+f.close();                                                    // 4. cerrar
+\end{codigo}
+\end{frame}
+
+\begin{frame}{Acceso secuencial y acceso directo}{\texttt{partidos.dat} por dentro}
+  \centering
+  \begin{tikzpicture}[
+      reg/.style={draw=linea, fill=white, minimum width=3.35cm, minimum height=1.0cm,
+                  align=center, font=\footnotesize, rounded corners=2pt},
+      regh/.style={reg, fill=navy, draw=navy, text=paper}]
+    \foreach \i/\c/\p/\b in {0/101/Juventud 2-1 Unión/0, 1/102/Chucuito 0-0 Lampa/52,
+                             2/103/Titicaca 1-3 Estrella/104, 3/104/Unión 2-2 Chucuito/156} {
+      \ifnum\i=1
+        \node[regh] (r\i) at (\i*3.55,0) {\textbf{\c}\\\p};
+        \node[font=\tiny\bfseries, gold, above=1pt of r\i.north west, anchor=south west] {Registro \i \,·\, byte \b};
+      \else
+        \node[reg] (r\i) at (\i*3.55,0) {\textbf{\c}\\\p};
+        \node[font=\tiny\bfseries, golddk, above=1pt of r\i.north west, anchor=south west] {Registro \i \,·\, byte \b};
+      \fi
+    }
+    \node[fill=gold, text=navy, rounded corners=6pt, font=\footnotesize\bfseries, inner sep=4pt]
+      (sk) at ([yshift=1.05cm]r1.north) {\mono{seekp(1 * sizeof(Partido))} = byte 52};
+    \draw[-{Stealth[length=7pt]}, very thick, gold] (sk.south) -- ([yshift=10pt]r1.north);
+    \draw[-{Stealth[length=6pt]}, thick, soft, dashed] ([yshift=-0.35cm]r0.south west) -- node[below, font=\scriptsize, text=soft]{lectura secuencial: registro por registro} ([yshift=-0.35cm]r3.south east);
+  \end{tikzpicture}
+  \vspace{2pt}
+  \begin{columns}[T]
+    \column{0.47\textwidth}
+    \begin{tarjeta}{Secuencial}
+      Se lee desde el inicio, partido por partido. Lo usamos para \textbf{listar} y \textbf{buscar}.
+    \end{tarjeta}
+    \column{0.47\textwidth}
+    \begin{tarjeta}{Directo}
+      Se salta a la posición \mono{n * sizeof(Partido)} con \mono{seekg}/\mono{seekp}. Lo usamos para \textbf{corregir}.
+    \end{tarjeta}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Funciones miembro principales}{Biblioteca \texttt{<fstream>}}
+  \centering\small\renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{>{\ttfamily}p{4.4cm} >{\raggedright\arraybackslash}p{8.8cm}}
+    \toprule
+    \rowcolor{navy}\color{paper}\textbf{\sffamily Función} & \color{paper}\textbf{Para qué sirve} \\
+    \midrule
+    open(nombre, modo) & Abre el archivo (también se puede abrir en el constructor) \\
+    is\_open() / !f & Verifica si el archivo se abrió correctamente \\
+    write(char*, n) & Escribe \textbf{n bytes} desde la memoria al archivo \\
+    read(char*, n) & Lee \textbf{n bytes} del archivo; devuelve falso al llegar al final \\
+    seekg(pos) / seekp(pos) & Mueve el puntero de lectura (\emph{get}) / escritura (\emph{put}) \\
+    tellg() / tellp() & Indica la posición actual del puntero, en bytes \\
+    eof() & Indica si se alcanzó el fin del archivo \\
+    close() & Cierra el archivo y libera el recurso \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+% =====================================================
+\section{Aplicación: gestión de resultados deportivos}
+% =====================================================
+
+\begin{frame}[fragile]{Diseño del sistema}{Aplicación}
+  \begin{columns}[T]
+    \column{0.60\textwidth}
+\begin{codigo}
+struct Partido {
+    int  codigo;            // numero de partido
+    char local[20];         // equipo local
+    int  golesLocal;
+    int  golesVisita;
+    char visitante[20];     // equipo visitante
+};
+
+const char* ARCH_BIN = "partidos.dat";     // datos (binario)
+const char* ARCH_TXT = "resultados.txt";   // reporte (texto)
+\end{codigo}
+    \small
+    \begin{itemize}\setlength\itemsep{1pt}
+      \item \mono{char[20]} en vez de \mono{string}: todos los registros miden lo mismo.
+      \item \mono{sizeof(Partido)} = \textbf{52 bytes} por partido.
+    \end{itemize}
+    \column{0.37\textwidth}
+    \centering
+    \begin{tikzpicture}[
+        caja/.style={rounded corners=3pt, minimum width=5.2cm, minimum height=0.95cm, align=center, font=\footnotesize},
+        fl/.style={-{Stealth[length=6pt]}, thick, gold}]
+      \node[caja, fill=navy, text=paper] (p) {\textbf{Programa C++}\\registrar · listar · buscar · corregir};
+      \node[caja, fill=white, draw=linea, below=0.75cm of p] (d) {\textbf{partidos.dat} (binario)\\base de datos del torneo};
+      \node[caja, fill=white, draw=linea, below=0.75cm of d] (t) {\textbf{resultados.txt} (texto)\\publicación de resultados};
+      \draw[fl] ([xshift=-0.6cm]p.south) -- node[left, font=\tiny, text=soft]{write} ([xshift=-0.6cm]d.north);
+      \draw[fl] ([xshift=0.6cm]d.north) -- node[right, font=\tiny, text=soft]{read} ([xshift=0.6cm]p.south);
+      \draw[fl] (d) -- node[right, font=\tiny, text=soft]{exportar} (t);
+    \end{tikzpicture}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Funciones de apoyo: ganador y mostrar}{Aplicación}
+  \begin{columns}[T]
+    \column{0.68\textwidth}
+\begin{codigo}
+// Devuelve el ganador del partido o "Empate"
+const char* ganador(const Partido& p) {
+    if (p.golesLocal > p.golesVisita) return p.local;
+    if (p.golesVisita > p.golesLocal) return p.visitante;
+    return "Empate";
+}
+
+// Muestra un partido en una linea de la consola
+void mostrarPartido(const Partido& p) {
+    cout << left << setw(5) << p.codigo << setw(19) << p.local
+         << p.golesLocal << " - " << p.golesVisita << "  "
+         << p.visitante << "\n";
+}
+\end{codigo}
+    \column{0.29\textwidth}
+    \small
+    \begin{itemize}\setlength\itemsep{4pt}
+      \item \mono{ganador} compara los goles y devuelve el nombre del equipo ganador o «Empate».
+      \item \mono{mostrarPartido} imprime una línea: código, local, marcador y visitante.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Operaciones 1 y 2: registrar y listar partidos}{Aplicación}
+  \begin{columns}[T]
+    \column{0.68\textwidth}
+\begin{codigo}
+// 1) ESCRIBIR: agrega un partido al final del archivo
+void registrarPartido(const Partido& p) {
+    ofstream f(ARCH_BIN, ios::binary | ios::app);
+    if (!f) { cout << "Error al abrir\n"; return; }
+    f.write(reinterpret_cast<const char*>(&p),
+            sizeof(Partido));
+    f.close();
+}
+
+// 2) LEER: recorre el archivo de inicio a fin
+void listarPartidos() {
+    ifstream f(ARCH_BIN, ios::binary);
+    if (!f) { cout << "Sin partidos\n"; return; }
+    Partido p;
+    while (f.read(reinterpret_cast<char*>(&p),
+                  sizeof(Partido)))
+        mostrarPartido(p);
+    f.close();
+}
+\end{codigo}
+    \column{0.29\textwidth}
+    \small
+    \begin{itemize}\setlength\itemsep{4pt}
+      \item \mono{ios::app} agrega al final sin borrar los partidos anteriores.
+      \item \mono{write()} copia los 52 bytes del \mono{struct} al disco.
+      \item \mono{reinterpret\_cast} permite ver el \mono{struct} como bytes.
+      \item \mono{read()} devuelve falso al final y el \mono{while} termina.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Operación 3: buscar un partido por código}{Aplicación}
+  \begin{columns}[T]
+    \column{0.68\textwidth}
+\begin{codigo}
+// 3) BUSCAR: lectura secuencial hasta hallar el codigo
+bool buscarPartido(int codigo, Partido& encontrado) {
+    ifstream f(ARCH_BIN, ios::binary);
+    Partido p;
+    while (f.read(reinterpret_cast<char*>(&p),
+                  sizeof(Partido))) {
+        if (p.codigo == codigo) {
+            encontrado = p;
+            return true;
+        }
+    }
+    return false;
+}
+\end{codigo}
+    \column{0.29\textwidth}
+    \small
+    \begin{itemize}\setlength\itemsep{4pt}
+      \item Búsqueda \textbf{secuencial} dentro del archivo.
+      \item Se detiene apenas encuentra el partido.
+      \item Devuelve el partido por referencia y \mono{true}; si no existe, \mono{false}.
+      \item Ejemplo: partido 103 $\rightarrow$ Dep. Titicaca 1 -- 3 Estrella Andina.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Operación 4: corregir un resultado con acceso directo}{Aplicación}
+  \begin{columns}[T]
+    \column{0.68\textwidth}
+\begin{codigo}
+// 4) CORREGIR: acceso directo al registro con seekp
+bool corregirResultado(int codigo, int gl, int gv) {
+    fstream f(ARCH_BIN, ios::binary | ios::in | ios::out);
+    Partido p;
+    int pos = 0;                       // n.o de registro
+    while (f.read(reinterpret_cast<char*>(&p),
+                  sizeof(Partido))) {
+        if (p.codigo == codigo) {
+            p.golesLocal = gl;
+            p.golesVisita = gv;
+            f.seekp(pos * sizeof(Partido));  // saltar
+            f.write(reinterpret_cast<char*>(&p),
+                    sizeof(Partido));
+            return true;
+        }
+        pos++;
+    }
+    return false;
+}
+\end{codigo}
+    \column{0.29\textwidth}
+    \small
+    \begin{itemize}\setlength\itemsep{4pt}
+      \item \mono{fstream} con \mono{ios::in | ios::out}: lee y escribe.
+      \item \mono{pos} cuenta en qué registro estamos.
+      \item \mono{seekp(pos * sizeof(Partido))} regresa al inicio de ese partido.
+      \item Solo se sobrescribe ese marcador.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Operación 5: publicar resultados en texto}{Aplicación}
+  \begin{columns}[T]
+    \column{0.68\textwidth}
+\begin{codigo}
+// 5) EXPORTAR: genera el reporte en un archivo de texto
+void exportarResultados() {
+    ifstream in(ARCH_BIN, ios::binary);
+    ofstream out(ARCH_TXT);                    // modo texto
+    Partido p;
+    int total = 0, goles = 0;
+    out << "RESULTADOS - TORNEO DEPORTIVO PUNO\n";
+    while (in.read(reinterpret_cast<char*>(&p),
+                   sizeof(Partido))) {
+        out << p.codigo << ";" << p.local << ";" << p.golesLocal
+            << "-" << p.golesVisita << ";" << p.visitante
+            << ";" << ganador(p) << "\n";
+        total++;
+        goles += p.golesLocal + p.golesVisita;
+    }
+    out << "PARTIDOS: " << total << "  GOLES: " << goles
+        << "\n";
+    cout << "Reporte generado en " << ARCH_TXT << "\n";
+}
+\end{codigo}
+    \column{0.29\textwidth}
+    \small
+    \begin{itemize}\setlength\itemsep{4pt}
+      \item Abre el binario con \mono{ifstream} y el texto con \mono{ofstream}.
+      \item Escribe cada partido separado por «;», con su ganador.
+      \item Al final suma el total de partidos y de goles.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{El archivo \texttt{resultados.txt}}{Aplicación}
+  \centering
+  \begin{minipage}{0.75\textwidth}
+\begin{consola}
+RESULTADOS - TORNEO DEPORTIVO PUNO
+101;Juventud Puno;2-1;Union Juliaca;Juventud Puno
+102;Real Chucuito;1-0;Atletico Lampa;Real Chucuito
+103;Dep. Titicaca;1-3;Estrella Andina;Estrella Andina
+104;Union Juliaca;2-2;Real Chucuito;Empate
+PARTIDOS: 4  GOLES: 12
+\end{consola}
+  \end{minipage}
+  \vspace{8pt}
+  \begin{columns}[T]
+    \column{0.45\textwidth}
+    \begin{tarjeta}{Legible}
+      Se abre con el Bloc de notas o Excel para publicar los resultados.
+    \end{tarjeta}
+    \column{0.45\textwidth}
+    \begin{destacada}{Corregido}
+      El partido 102 ya figura 1-0, porque se corrigió con acceso directo.
+    \end{destacada}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Programa principal (1/2)}{Aplicación}
+  \begin{columns}[T]
+    \column{0.68\textwidth}
+\begin{codigo}
+int main() {
+    remove(ARCH_BIN);          // demo desde cero
+
+    Partido fecha1[] = {
+        {101, "Juventud Puno",   2, 1, "Union Juliaca"},
+        {102, "Real Chucuito",   0, 0, "Atletico Lampa"},
+        {103, "Dep. Titicaca",   1, 3, "Estrella Andina"},
+        {104, "Union Juliaca",   2, 2, "Real Chucuito"},
+    };
+    for (const Partido& p : fecha1) registrarPartido(p);
+
+    cout << "=== PARTIDOS REGISTRADOS ===\n";
+    listarPartidos();
+
+    Partido b;
+    cout << "\nBuscar partido 103 -> ";
+    if (buscarPartido(103, b)) mostrarPartido(b);
+    else cout << "no existe\n";
+\end{codigo}
+    \column{0.29\textwidth}
+    \small
+    \begin{enumerate}\setlength\itemsep{3pt}
+      \item Borra el archivo para empezar la demostración desde cero.
+      \item Registra los 4 partidos de la fecha 1.
+      \item Lista todos los partidos.
+      \item Busca el partido 103.
+    \end{enumerate}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Programa principal (2/2)}{Aplicación}
+  \begin{columns}[T]
+    \column{0.68\textwidth}
+\begin{codigo}[listing options={style=cpp,firstnumber=20}]
+    cout << "\nCorregir partido 102 (0-0 -> 1-0)\n";
+    corregirResultado(102, 1, 0);
+    listarPartidos();
+
+    cout << "\n";
+    exportarResultados();
+    cout << sizeof(Partido) << " bytes por partido\n";
+    return 0;
+}
+\end{codigo}
+    \column{0.29\textwidth}
+    \small
+    \begin{enumerate}\setcounter{enumi}{4}\setlength\itemsep{3pt}
+      \item Corrige el partido 102: de 0-0 a 1-0.
+      \item Lista de nuevo para ver el cambio.
+      \item Publica \mono{resultados.txt}.
+      \item Muestra el tamaño de cada registro.
+    \end{enumerate}
+  \end{columns}
+\end{frame}
+
+% =====================================================
+\section{Demostración y conclusiones}
+% =====================================================
+
+\begin{frame}[fragile]{Compilación y ejecución}{Demostración}
+\begin{consola}
+$ g++ resultados_archivos.cpp -o resultados
+$ ./resultados
+=== PARTIDOS REGISTRADOS ===
+101  Juventud Puno      2 - 1  Union Juliaca
+102  Real Chucuito      0 - 0  Atletico Lampa
+103  Dep. Titicaca      1 - 3  Estrella Andina
+104  Union Juliaca      2 - 2  Real Chucuito
+
+Buscar partido 103 -> 103  Dep. Titicaca      1 - 3  Estrella Andina
+
+Corregir partido 102 (0-0 -> 1-0)
+101  Juventud Puno      2 - 1  Union Juliaca
+102  Real Chucuito      1 - 0  Atletico Lampa
+103  Dep. Titicaca      1 - 3  Estrella Andina
+104  Union Juliaca      2 - 2  Real Chucuito
+
+Reporte generado en resultados.txt
+52 bytes por partido
+\end{consola}
+\end{frame}
+
+\begin{frame}{Conclusiones}
+  \begin{columns}[T]
+    \column{0.47\textwidth}
+    \begin{tarjeta}{\color{golddk}01\; \color{navy}Persistencia}
+      Los resultados del torneo sobreviven al cierre del programa.
+    \end{tarjeta}
+    \begin{tarjeta}{\color{golddk}02\; \color{navy}Archivo binario}
+      Con registros de tamaño fijo (52 bytes) se corrige un marcador con acceso directo.
+    \end{tarjeta}
+    \column{0.47\textwidth}
+    \begin{tarjeta}{\color{golddk}03\; \color{navy}Archivo de texto}
+      Sirve para publicar los resultados de forma legible.
+    \end{tarjeta}
+    \begin{destacada}{04\; Gestión de resultados}
+      Con \mono{fstream} implementamos registrar, listar, buscar, corregir y publicar.
+    \end{destacada}
+  \end{columns}
+  \vspace{4pt}
+  \begin{center}
+    Siguiente video: \textbf{\color{golddk}Búsqueda y ordenamiento} para armar la tabla de posiciones.
+  \end{center}
+\end{frame}
+
+\begin{frame}{Referencias}
+  \small
+  \begin{itemize}\setlength\itemsep{6pt}
+    \item Material del curso Estructura de Datos. Aula virtual UNA Puno, 2026.
+    \item Joyanes Aguilar, L. (2006). \emph{Programación en C++: algoritmos, estructuras de datos y objetos} (2.ª ed.). McGraw-Hill.
+    \item Deitel, P. y Deitel, H. (2014). \emph{Cómo programar en C++} (9.ª ed.). Pearson.
+    \item cppreference.com. \emph{Input/output library: std::basic\_fstream}. \url{https://en.cppreference.com/w/cpp/io/basic_fstream}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[navy] (current page.south west) rectangle (current page.north east);
+  \fill[gold] (current page.north west) rectangle ([yshift=-4pt]current page.north east);
+  \node[align=center, text=paper] at (current page.center) {%
+    {\fontsize{34}{38}\selectfont\bfseries ¡Gracias!}\\[10pt]
+    {\color{gold}\large Mamani Quispe Blays Kevin \,·\, 256142}\\[4pt]
+    {\small\color{paper!80!navy} Código fuente: \texttt{tema1-archivos/resultados\_archivos.cpp}}};
+\end{tikzpicture}
+\end{frame}
+
+\end{document}
